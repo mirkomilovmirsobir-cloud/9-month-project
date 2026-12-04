@@ -375,6 +375,7 @@ const productsData = [
       { name: "Havorang", hex: "#a8c4e0" },
       { name: "Qora", hex: "#26282c" },
     ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
     specs: ["100% paxta", "Slim fit", "Klassik yoqa", "S dan XXL gacha"],
     description:
       "Yumshoq paxta mato, klassik yoqali kesim. Ofis va kundalik uslub uchun universal ko'ylak, dazmol talab qilmaydi.",
@@ -396,6 +397,7 @@ const productsData = [
       { name: "Qora", hex: "#2a2c30" },
       { name: "Kulrang", hex: "#9aa0a6" },
     ],
+    sizes: ["36", "37", "38", "39", "40", "41", "42", "43", "44", "45"],
     specs: ["ZoomX ko'pik", "Havo o'tkazuvchi to'r", "36-45 o'lcham", "Yengil taglik"],
     description:
       "Yengil ZoomX ko'pigi va havo o'tkazuvchi to'r. Har kuni 10 km yugurish va uzoq yurish uchun mo'ljallangan.",
@@ -416,6 +418,7 @@ const productsData = [
       { name: "Qora", hex: "#26282c" },
       { name: "Kulrang", hex: "#8d9299" },
     ],
+    sizes: ["S", "M", "L", "XL"],
     specs: ["Jun aralashmasi", "Astarli", "Oversize", "S-XL"],
     description:
       "Yumshoq jun aralashmasi, oversize kesim va ichki astar. Kuz-qish mavsumida palto ostiga sviter ham bemalol sig'adi.",
@@ -435,6 +438,7 @@ const productsData = [
       { name: "Qora", hex: "#26282c" },
       { name: "Yashil", hex: "#3f6212" },
     ],
+    sizes: ["S", "M", "L", "XL", "XXL"],
     specs: ["Ichi junli", "Kapyushon", "Oldi cho'ntak", "Unisex"],
     description:
       "Ichi yumshoq junli, kapyushonli va oldi cho'ntakli xudi. Unisex kesim, uch xil rangda mavjud.",
@@ -453,6 +457,7 @@ const productsData = [
       { name: "Ko'k", hex: "#3b5f8a" },
       { name: "Qora", hex: "#2b2e32" },
     ],
+    sizes: ["28", "30", "32", "34", "36", "38"],
     specs: ["Elastik denim", "Slim fit", "O'rta belbog'", "28-38 o'lcham"],
     description:
       "Elastik denim, slim fit kesim va o'rta belbog'. Har kuni kiyish uchun qulay, shaklini yo'qotmaydi.",
@@ -2215,7 +2220,10 @@ function mergeCartItems(base, extra) {
   const merged = base.map((item) => ({ ...item }));
   extra.forEach((item) => {
     const found = merged.find(
-      (entry) => entry.id === item.id && (entry.color || "") === (item.color || "")
+      (entry) =>
+        entry.id === item.id &&
+        (entry.color || "") === (item.color || "") &&
+        (entry.size || "") === (item.size || "")
     );
     if (found) found.quantity += item.quantity;
     else merged.push({ ...item });
@@ -2539,7 +2547,7 @@ function cartTotals() {
   return { subtotal, discount, total: Math.max(0, subtotal - discount) };
 }
 
-function addToCart(productId, color, event) {
+function addToCart(productId, color, event, size) {
   if (event && event.stopPropagation) event.stopPropagation();
   const product = productsData.find((p) => p.id === productId);
   if (!product) return false;
@@ -2550,16 +2558,22 @@ function addToCart(productId, color, event) {
   }
 
   const colorName = color || "";
+  const sizeName = size || "";
   const existing = cart.find(
-    (item) => item.id === productId && (item.color || "") === colorName
+    (item) =>
+      item.id === productId &&
+      (item.color || "") === colorName &&
+      (item.size || "") === sizeName
   );
   if (existing) existing.quantity += 1;
-  else cart.push({ id: productId, quantity: 1, color: colorName });
+  else cart.push({ id: productId, quantity: 1, color: colorName, size: sizeName });
 
   persistData();
   updateCartBadge();
   showToast(
-    `"${product.title.substring(0, 24)}..."${colorName ? ` (${colorName})` : ""} savatga qo'shildi`,
+    `"${product.title.substring(0, 24)}..."${colorName ? ` (${colorName})` : ""}${
+      sizeName ? ` (${sizeName})` : ""
+    } savatga qo'shildi`,
     "success"
   );
   return true;
@@ -2584,9 +2598,12 @@ function removeCartItem(index) {
 }
 
 // eski inline chaqiruvlar uchun moslik
-function updateCartQuantity(productId, delta, color) {
+function updateCartQuantity(productId, delta, color, size) {
   const index = cart.findIndex(
-    (item) => item.id === productId && (item.color || "") === (color || "")
+    (item) =>
+      item.id === productId &&
+      (item.color || "") === (color || "") &&
+      (item.size || "") === (size || "")
   );
   if (index === -1) return;
   changeCartQty(index, delta);
@@ -2736,8 +2753,12 @@ function renderCartModal() {
             <div class="min-w-0">
               <h4 class="truncate text-xs font-semibold text-white">${escapeHtml(product.title)}</h4>
               ${
-                cartItem.color
-                  ? `<p class="text-[10px] font-medium text-slate-400">Rang: ${escapeHtml(cartItem.color)}</p>`
+                cartItem.color || cartItem.size
+                  ? `<p class="text-[10px] font-medium text-slate-400">${
+                      cartItem.color ? `Rang: ${escapeHtml(cartItem.color)}` : ""
+                    }${cartItem.color && cartItem.size ? " · " : ""}${
+                      cartItem.size ? `O'lcham: ${escapeHtml(cartItem.size)}` : ""
+                    }</p>`
                   : ""
               }
               <p class="text-[11px] font-bold text-lime-300">${money(product.price)}</p>
@@ -2789,6 +2810,7 @@ function checkoutSimulation() {
         price: product ? product.price : 0,
         quantity: item.quantity,
         color: item.color || "",
+        size: item.size || "",
       };
     }),
   };
@@ -2875,7 +2897,11 @@ function renderProductsGrid(items) {
             <div class="mt-auto">
               <p class="font-display text-sm font-extrabold text-white sm:text-[15px]">${money(product.price)}</p>
               ${product.oldPrice ? `<p class="text-[10px] text-slate-500 line-through">${money(product.oldPrice)}</p>` : ""}
-              <button onclick="addToCart(${product.id}, '', event)"
+              <button onclick="event.stopPropagation(); ${
+                product.sizes && product.sizes.length
+                  ? `openProductDetail(${product.id})`
+                  : `addToCart(${product.id}, '', event)`
+              }"
                       class="card-add-btn mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] py-2 text-[11px] font-bold text-slate-200 transition hover:border-transparent hover:bg-gradient-to-r hover:from-brand-500 hover:to-fuchsia-600 hover:text-white active:scale-[.98]">
                 <i class="fa-solid fa-cart-plus text-[10px]"></i> Savatga
               </button>
@@ -2962,6 +2988,7 @@ function startShopping() {
 let activeDetailId = null;
 let detailImageIndex = 0;
 let detailColorIndex = 0;
+let detailSizeIndex = -1;
 
 const starsMarkup = (rating) =>
   Array.from(
@@ -2976,6 +3003,7 @@ function openProductDetail(productId) {
   activeDetailId = product.id;
   detailImageIndex = 0;
   detailColorIndex = 0;
+  detailSizeIndex = -1;
 
   renderProductDetail();
   openModal("productDetailModal");
@@ -3001,6 +3029,8 @@ function renderProductDetail() {
   const colors = product.colors && product.colors.length ? product.colors : [{ name: "Standart", hex: "#cbd5e1" }];
   if (detailColorIndex >= colors.length) detailColorIndex = 0;
   const activeColor = colors[detailColorIndex];
+  const sizes = product.sizes && product.sizes.length ? product.sizes : [];
+  if (detailSizeIndex >= sizes.length) detailSizeIndex = -1;
 
   const titleBar = document.getElementById("detailTitleBar");
   const topCategory = document.getElementById("detailTopCategory");
@@ -3062,6 +3092,28 @@ function renderProductDetail() {
           </div>
         </div>
 
+        ${
+          sizes.length
+            ? `<div class="detail-block">
+          <div class="detail-block-head">
+            <span>O'lcham tanlang</span>
+            <strong id="detailSizeName">${
+              detailSizeIndex >= 0 ? escapeHtml(sizes[detailSizeIndex]) : "Tanlanmagan"
+            }</strong>
+          </div>
+          <div class="detail-sizes">
+            ${sizes
+              .map(
+                (size, i) => `
+              <button type="button" class="size-chip${i === detailSizeIndex ? " is-active" : ""}"
+                      onclick="selectDetailSize(${i})">${escapeHtml(size)}</button>`
+              )
+              .join("")}
+          </div>
+        </div>`
+            : ""
+        }
+
         <div class="detail-specs">
           ${product.specs.map((spec) => `<span>${escapeHtml(spec)}</span>`).join("")}
         </div>
@@ -3118,7 +3170,16 @@ function renderProductDetail() {
   const footerPrice = document.getElementById("detailFooterPrice");
   const footerColor = document.getElementById("detailFooterColor");
   if (footerPrice) footerPrice.textContent = money(product.price);
-  if (footerColor) footerColor.textContent = activeColor.name;
+  if (footerColor) footerColor.textContent = detailVariantText(product);
+}
+
+function detailVariantText(product) {
+  const colors =
+    product.colors && product.colors.length ? product.colors : [{ name: "Standart" }];
+  const colorName = (colors[detailColorIndex] || colors[0]).name;
+  const sizes = product.sizes || [];
+  const sizeName = detailSizeIndex >= 0 ? sizes[detailSizeIndex] || "" : "";
+  return sizeName ? `${colorName} · ${sizeName}` : colorName;
 }
 
 function selectDetailImage(index) {
@@ -3143,7 +3204,7 @@ function selectDetailColor(index) {
   const nameEl = document.getElementById("detailColorName");
   const footerColor = document.getElementById("detailFooterColor");
   if (nameEl) nameEl.textContent = colors[index].name;
-  if (footerColor) footerColor.textContent = colors[index].name;
+  if (footerColor) footerColor.textContent = detailVariantText(product);
 
   document.querySelectorAll(".detail-colors .color-dot").forEach((dot, i) => {
     dot.classList.toggle("is-active", i === index);
@@ -3152,15 +3213,42 @@ function selectDetailColor(index) {
   if (product.images[index]) selectDetailImage(index);
 }
 
+function selectDetailSize(index) {
+  const product = productsData.find((p) => p.id === activeDetailId);
+  if (!product || !product.sizes || !product.sizes[index]) return;
+
+  detailSizeIndex = index;
+  const nameEl = document.getElementById("detailSizeName");
+  const footerColor = document.getElementById("detailFooterColor");
+  if (nameEl) nameEl.textContent = product.sizes[index];
+  if (footerColor) footerColor.textContent = detailVariantText(product);
+
+  document.querySelectorAll(".detail-sizes .size-chip").forEach((chip, i) => {
+    chip.classList.toggle("is-active", i === index);
+  });
+}
+
 function addDetailToCart() {
   const product = productsData.find((p) => p.id === activeDetailId);
-  if (!product) return;
+  if (!product) return false;
   const colors = product.colors && product.colors.length ? product.colors : [{ name: "Standart" }];
-  addToCart(product.id, colors[detailColorIndex].name);
+  const sizes = product.sizes && product.sizes.length ? product.sizes : [];
+
+  if (sizes.length && detailSizeIndex < 0) {
+    showToast("Iltimos, avval o'lchamni tanlang.", "info");
+    return false;
+  }
+
+  return addToCart(
+    product.id,
+    colors[detailColorIndex].name,
+    null,
+    sizes.length ? sizes[detailSizeIndex] : ""
+  );
 }
 
 function buyNow() {
-  addDetailToCart();
+  if (!addDetailToCart()) return;
   closeProductDetail();
   openCartModal();
 }
@@ -3211,7 +3299,9 @@ function renderProfile() {
           .map(
             (item) => `
           <div class="order-item">
-            <span>${escapeHtml(item.title)}${item.color ? ` · ${escapeHtml(item.color)}` : ""}</span>
+            <span>${escapeHtml(item.title)}${item.color ? ` · ${escapeHtml(item.color)}` : ""}${
+              item.size ? ` · ${escapeHtml(item.size)}` : ""
+            }</span>
             <span>${item.quantity} × ${money(item.price)}</span>
           </div>`
           )
@@ -4167,6 +4257,31 @@ function injectShopStyles() {
       .color-dot.is-active {
         border-color: #a855f7;
         transform: scale(1.06);
+      }
+      .detail-sizes {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.4rem;
+      }
+      .size-chip {
+        min-width: 2.7rem;
+        border-radius: 0.65rem;
+        border: 1px solid var(--ui-line);
+        background: var(--ui-soft);
+        padding: 0.4rem 0.65rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        color: var(--ui-ink);
+        transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      }
+      .size-chip:hover {
+        transform: translateY(-1px);
+        border-color: rgba(168, 85, 247, 0.6);
+      }
+      .size-chip.is-active {
+        border-color: transparent;
+        background: linear-gradient(90deg, #7c3aed, #c026d3);
+        color: #ffffff;
       }
       .detail-specs {
         display: flex;
@@ -5163,6 +5278,12 @@ function aiAddProduct(productId) {
   if (!currentUser) {
     closeAiAssistant();
     requireAuth("Savatga qo'shish uchun avval kiring yoki ro'yxatdan o'ting.");
+    return;
+  }
+  if (product.sizes && product.sizes.length) {
+    closeAiAssistant();
+    openProductDetail(productId);
+    showToast("O'lchamni tanlang va savatga qo'shing.", "info");
     return;
   }
   if (!addToCart(productId)) return;

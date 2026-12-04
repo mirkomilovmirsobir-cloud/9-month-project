@@ -1,0 +1,33 @@
+name: SmartMarket sync
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/sync-storefront.yml'
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download published storefront
+        run: |
+          set -euo pipefail
+          base="https://smartmarket-qocyls-preview.freebuff.site"
+          for f in index.html styles.css main.js; do
+            curl -fsSL "$base/$f?cache=$(date +%s%N)" -o "$RUNNER_TEMP/$f"
+          done
+      - name: Commit storefront
+        run: |
+          set -euo pipefail
+          for f in index.html styles.css main.js; do cp "$RUNNER_TEMP/$f" "$f"; done
+          git config user.name "SmartMarket sync"
+          git config user.email "actions@users.noreply.github.com"
+          if git diff --quiet -- index.html styles.css main.js; then
+            echo "storefront already in sync"
+            exit 0
+          fi
+          git add index.html styles.css main.js
+          git commit -m "Kino vitrina uslubi: Barlow Condensed, moviy aksent, indeks hisoblagichi"
+          git push

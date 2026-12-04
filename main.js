@@ -2902,10 +2902,10 @@ function renderProfile() {
   const subEl = document.getElementById("profileSubtitle");
 
   if (!currentUser) {
-    if (titleEl) titleEl.textContent = "Mening hisobim";
+    if (titleEl) titleEl.textContent = "Buyurtmalarim";
     if (subEl)
       subEl.textContent =
-        "Hisobingizga kiring — savat, sevimlilar va buyurtmalar hisobingizda saqlanadi.";
+        "Buyurtmalaringizni ko'rish uchun hisobingizga kiring.";
     body.innerHTML = `
       <div class="profile-guest">
         <div class="profile-guest-icon"><i class="fa-regular fa-user"></i></div>
@@ -2925,15 +2925,6 @@ function renderProfile() {
   }
 
   const orders = currentUser.orders || [];
-  const promosUsed = currentUser.promos || [];
-  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-  const memberSince = formatDate(currentUser.createdAt);
-  const initials = currentUser.name
-    .split(" ")
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0].toUpperCase())
-    .join("");
 
   const orderMarkup = (order) => `
     <article class="order-card">
@@ -2966,68 +2957,23 @@ function renderProfile() {
     </article>
   `;
 
-  if (titleEl) titleEl.textContent = `Salom, ${currentUser.name.split(" ")[0]}!`;
-  if (subEl) subEl.textContent = "Buyurtmalar, promokodlar va saqlangan ma'lumotlaringiz shu yerda.";
+  if (titleEl) titleEl.textContent = "Buyurtmalarim";
+  if (subEl) subEl.textContent = "Buyurtmalaringiz tarixi shu yerda saqlanadi.";
 
   body.innerHTML = `
-    <div class="profile-card">
-      <div class="profile-card-top">
-        <div class="profile-avatar">${escapeHtml(initials || "SM")}</div>
-        <div class="min-w-0">
-          <h3>${escapeHtml(currentUser.name)}</h3>
-          <p>${escapeHtml(currentUser.phone || currentUser.login)}</p>
-        </div>
-        <button type="button" onclick="logoutUser()" class="profile-logout">
-          <i class="fa-solid fa-arrow-right-from-bracket"></i> Chiqish
-        </button>
-      </div>
-      <div class="profile-stats">
-        <div class="profile-stat"><strong>${orders.length}</strong><span>Buyurtma</span></div>
-        <div class="profile-stat"><strong>${wishlist.length}</strong><span>Sevimli</span></div>
-        <div class="profile-stat"><strong>${cartCount}</strong><span>Savatda</span></div>
-        <div class="profile-stat"><strong>${promosUsed.length}</strong><span>Promokod</span></div>
-      </div>
-      <p class="profile-note">
-        <i class="fa-solid fa-circle-check"></i>
-        Ma'lumotlar shu qurilmada saqlanadi · Ro'yxatdan o'tgan sana: ${memberSince}
-      </p>
-    </div>
-
     <div class="profile-block">
       <div class="profile-block-head">
         <h3>Buyurtmalar tarixi</h3>
         <span>${orders.length} ta yozuv</span>
+        <button type="button" onclick="logoutUser()" class="profile-logout">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i> Chiqish
+        </button>
       </div>
       ${
         orders.length
           ? orders.map(orderMarkup).join("")
           : `<p class="profile-empty">Hozircha buyurtma yo'q. Savatni to'ldirib "Buyurtmani rasmiylashtirish" tugmasini bosing — buyurtma shu yerda paydo bo'ladi.</p>`
       }
-    </div>
-
-    <div class="profile-block">
-      <div class="profile-block-head">
-        <h3>Promokodlar</h3>
-        <span>savatda qo'llaniladi</span>
-      </div>
-      <div class="profile-promos">
-        ${promoCodes
-          .map(
-            (promo) => `
-          <div class="profile-promo">
-            <div>
-              <strong>${promo.code}</strong>
-              <span>${escapeHtml(promo.label)}</span>
-            </div>
-            ${
-              promosUsed.includes(promo.code)
-                ? '<span class="profile-promo-used">ishlatilgan</span>'
-                : `<button type="button" onclick="switchSection('products'); openCartModal(); quickApplyPromo('${promo.code}')">ishlatish</button>`
-            }
-          </div>`
-          )
-          .join("")}
-      </div>
     </div>
   `;
 }
@@ -4171,9 +4117,12 @@ function injectShopStyles() {
       .profile-block-head {
         display: flex;
         align-items: baseline;
-        justify-content: space-between;
+        justify-content: flex-start;
         gap: 0.5rem;
         margin-bottom: 0.6rem;
+      }
+      .profile-block-head .profile-logout {
+        margin-left: auto;
       }
       .profile-block-head h3 {
         font-size: 0.8rem;

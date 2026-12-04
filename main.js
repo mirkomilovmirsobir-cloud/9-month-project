@@ -1636,6 +1636,236 @@ function injectVitrinaStyles() {
           font-size: 0.76rem;
         }
       }
+
+      /* ---------- apertura: kino uslubidagi vitrina ---------- */
+      .hero-panel {
+        background-color: #0b0c0e;
+        background-image: radial-gradient(
+            58% 40% at 50% 2%,
+            rgba(61, 123, 255, 0.2),
+            transparent 70%
+          ),
+          radial-gradient(
+            70% 55% at 50% 100%,
+            rgba(61, 123, 255, 0.08),
+            transparent 72%
+          ),
+          linear-gradient(180deg, #0b0c0e 0%, #0c0e13 58%, #090a0c 100%);
+        border-color: rgba(255, 255, 255, 0.08);
+        border-radius: 1.6rem;
+      }
+      .hero-grain {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        border-radius: inherit;
+        opacity: 0.06;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+      }
+      .hero-halo {
+        background: radial-gradient(
+            50% 38% at 50% 22%,
+            rgba(61, 123, 255, 0.24),
+            transparent 72%
+          ),
+          radial-gradient(
+            42% 30% at 50% 78%,
+            rgba(122, 164, 255, 0.1),
+            transparent 72%
+          );
+      }
+      .hero-kicker {
+        border: 0;
+        border-radius: 0;
+        background: none;
+        padding: 0;
+        font-family: "Barlow Semi Condensed", "Inter", sans-serif;
+        font-size: 0.72rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        color: #8d929b;
+      }
+      .hero-kicker span {
+        background: #3d7bff !important;
+        box-shadow: 0 0 12px 2px rgba(61, 123, 255, 0.7) !important;
+      }
+      .hero-word {
+        font-family: "Barlow Condensed", "Sora", sans-serif;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        -webkit-text-stroke: 1px rgba(122, 164, 255, 0.16);
+      }
+      .hero-index {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        font-family: "Barlow Condensed", "Sora", sans-serif;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 0.14em;
+        color: #7aa4ff;
+      }
+      .hero-index i {
+        position: relative;
+        display: block;
+        width: 4.6rem;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.16);
+        overflow: hidden;
+      }
+      .hero-index i b {
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 12%;
+        background: #3d7bff;
+        transition: width 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      .hero-index span:last-child {
+        color: #6b7280;
+      }
+      .carousel-cat {
+        font-family: "Barlow Semi Condensed", "Inter", sans-serif;
+        font-size: 0.62rem;
+        font-weight: 600;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: #7aa4ff !important;
+      }
+      html.light .carousel-cat {
+        color: #2563eb !important;
+      }
+      .carousel-info h2 {
+        font-family: "Barlow Condensed", "Sora", sans-serif;
+        font-size: clamp(2.1rem, 6.4vw, 4.2rem);
+        font-weight: 600;
+        line-height: 0.9;
+        letter-spacing: 0.01em;
+        text-transform: uppercase;
+        color: #eef0f3 !important;
+      }
+      .carousel-info p {
+        margin-top: 0.2rem;
+        font-family: "Barlow Condensed", "Sora", sans-serif;
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.05em;
+        color: #eef0f3 !important;
+      }
+      html.light .carousel-info h2,
+      html.light .carousel-info p {
+        color: #0f172a !important;
+      }
+      .carousel-specs {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.4rem;
+        margin-top: 0.55rem;
+      }
+      .carousel-specs span {
+        display: inline-flex;
+        align-items: center;
+        height: 1.85rem;
+        padding: 0 0.85rem;
+        border: 1px solid rgba(255, 255, 255, 0.16);
+        border-radius: 9999px;
+        background: transparent;
+        font-family: "Barlow Semi Condensed", "Inter", sans-serif;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #cfd3da;
+      }
+      .hero-cta button {
+        font-family: "Barlow Semi Condensed", "Inter", sans-serif;
+        font-size: 0.74rem;
+        font-weight: 600;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        border-radius: 9999px;
+      }
+      .hero-cta button:first-child,
+      .hero-cta .btn-shine {
+        background: linear-gradient(180deg, #4f88ff, #3d7bff) !important;
+        box-shadow: 0 16px 38px -18px rgba(61, 123, 255, 0.95) !important;
+      }
+      .hero-cta button:last-child {
+        border-color: rgba(255, 255, 255, 0.22) !important;
+        background: transparent !important;
+        color: #eef0f3 !important;
+      }
+      .hero-cta button:hover {
+        transform: translateY(-2px);
+      }
+      .carousel-arrow {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(255, 255, 255, 0.18);
+        color: #eef0f3;
+      }
+      .carousel-dots i {
+        height: 2px;
+        width: 1rem;
+        border-radius: 0;
+        background: rgba(255, 255, 255, 0.18);
+      }
+      .carousel-dots i.is-on {
+        width: 2.2rem;
+        border-radius: 0;
+        background: #3d7bff;
+      }
+      .carousel-arrow:hover {
+        border-color: rgba(61, 123, 255, 0.6);
+        background: rgba(61, 123, 255, 0.16);
+      }
+      html.light .hero-panel {
+        background-color: #f7f8fa;
+        background-image: radial-gradient(
+            58% 40% at 50% 2%,
+            rgba(61, 123, 255, 0.14),
+            transparent 70%
+          ),
+          linear-gradient(180deg, #ffffff 0%, #f5f6f9 58%, #f7f8fa 100%);
+      }
+      html.light .hero-kicker {
+        color: #5b6070;
+      }
+      html.light .hero-word {
+        -webkit-text-stroke: 1px rgba(61, 123, 255, 0.2);
+      }
+      html.light .hero-index {
+        color: #2563eb;
+      }
+      html.light .hero-index i {
+        background: rgba(15, 23, 42, 0.14);
+      }
+      html.light .hero-index span:last-child {
+        color: #94a3b8;
+      }
+      html.light .carousel-cat {
+        color: #2563eb;
+      }
+      html.light .carousel-specs span {
+        border-color: rgba(15, 23, 42, 0.16);
+        background: transparent;
+        color: #334155;
+      }
+      html.light .hero-cta button:last-child {
+        border-color: rgba(15, 23, 42, 0.18) !important;
+        color: #0f172a !important;
+      }
+      html.light .carousel-dots i {
+        background: rgba(15, 23, 42, 0.16);
+      }
+      html.light .carousel-dots i.is-on {
+        background: #3d7bff;
+      }
   `;
   document.head.appendChild(style);
 }
@@ -1715,6 +1945,12 @@ function initCarousel() {
     if (wordEl) wordEl.textContent = data.category;
     if (specsEl)
       specsEl.innerHTML = (data.specs || []).map((spec) => `<span>${spec}</span>`).join("");
+    const idxNow = document.getElementById("carouselIndexNow");
+    const idxBar = document.getElementById("carouselIndexBar");
+    const idxTotal = document.getElementById("carouselIndexTotal");
+    if (idxNow) idxNow.textContent = String(safe + 1).padStart(2, "0");
+    if (idxTotal) idxTotal.textContent = String(count).padStart(2, "0");
+    if (idxBar) idxBar.style.width = `${((safe + 1) / count) * 100}%`;
     dots.forEach((dot, i) => dot.classList.toggle("is-on", i === safe));
     items.forEach((item, i) => item.classList.toggle("is-active", i === safe));
     heroScene.style.setProperty("--wash", data.wash || "#e7e4ff");

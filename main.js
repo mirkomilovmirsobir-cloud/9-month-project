@@ -3050,7 +3050,24 @@ function switchSection(sectionName) {
 
   if (sectionName === "profile") renderProfile();
 
+  syncNavActive(sectionName);
+
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
+}
+
+/* Navbar: qaysi sahifa ochiq bo'lsa, o'sha tugma faol ko'rinadi */
+function syncNavActive(sectionName) {
+  document.querySelectorAll(".nav-sec-btn").forEach((btn) => {
+    btn.classList.toggle("is-active", btn.dataset.sec === sectionName);
+  });
+
+  const current = typeof currentCategory === "string" ? currentCategory : "all";
+  document.querySelectorAll(".nav-cat-btn").forEach((btn) => {
+    btn.classList.toggle(
+      "is-active",
+      sectionName === "products" && btn.dataset.cat === current
+    );
+  });
 }
 
 /* ---------------- MARKUP GUARD ----------------
@@ -5533,4 +5550,258 @@ if (document.readyState === "loading") {
   document.addEventListener("DOMContentLoaded", initAiAssistant);
 } else {
   initAiAssistant();
+}
+
+/* ============================================================
+   TIL: O'ZBEKCHA / РУССКИЙ
+   Sayt matnlari shu lug'at orqali almashtiriladi.
+   Mahsulot nomlari va tavsiflari o'z holida qoladi.
+   ============================================================ */
+const LANG_KEY = "smartmarket-language";
+let activeLanguage = "uz";
+
+const RU_TEXT = {
+  "O'zbekiston bo'ylab bepul yetkazib berish": "Бесплатная доставка по Узбекистану",
+  "Aksiya -50%": "Акция -50%",
+  "uzbek e-commerce": "узбекский e-commerce",
+  "Barcha kategoriya": "Все категории",
+  "Elektronika": "Электроника",
+  "Gadjetlar": "Гаджеты",
+  "Maishiy texnika": "Бытовая техника",
+  "Kiyim-kechak": "Одежда",
+  "Kirish": "Войти",
+  "Barchasi": "Все",
+  "Vakansiyalar": "Вакансии",
+  "Aksiyalar": "Акции",
+  "Hamkorlik": "Сотрудничество",
+  "Biznes uchun": "Для бизнеса",
+  "Buyurtmalarim": "Мои заказы",
+  "Kolleksiya · 2026": "Коллекция · 2026",
+  "Xaridni boshlash": "Начать покупки",
+  "Aksiyalarni ko'rish": "Смотреть акции",
+  "Har kategoriyadan tanlov": "Выбор из каждой категории",
+  "mahsulotni bosing": "нажмите на товар",
+  "Mamnun xaridor": "Довольных покупателей",
+  "Mahsulot va sharh": "Товаров и отзывов",
+  "O'rtacha reyting": "Средний рейтинг",
+  "Tezkor yetkazish": "Быстрая доставка",
+  "Bepul yetkazib berish": "Бесплатная доставка",
+  "0% muddatli to'lov": "Рассрочка 0%",
+  "14 kun qaytarish": "Возврат 14 дней",
+  "Rasmiy kafolat": "Официальная гарантия",
+  "24/7 qo'llab-quvvatlash": "Поддержка 24/7",
+  "Ko'rish": "Смотреть",
+  "katalog": "каталог",
+  "Barcha Mahsulotlar": "Все товары",
+  "Saralash": "Сортировка",
+  "Mashhurligi bo'yicha": "По популярности",
+  "Narx: arzonroq": "Цена: дешевле",
+  "Narx: qimmatroq": "Цена: дороже",
+  "Reytingi yuqori": "По рейтингу",
+  "Nomi bo'yicha (A-Z)": "По названию (A-Z)",
+  "Yangi": "Новинка",
+  "Batafsil": "Подробнее",
+  "Savatga": "В корзину",
+  "hisobim": "аккаунт",
+  "Mening hisobim": "Мой аккаунт",
+  "Hali hisobingizga kirmadingiz": "Вы ещё не вошли в аккаунт",
+  "Hisobingizga kiring — savat, sevimlilar va buyurtmalar hisobingizda saqlanadi.": "Войдите в аккаунт — корзина, избранное и заказы сохранятся.",
+  "Ro'yxatdan o'tsangiz savat, sevimli mahsulotlar, promokodlar va barcha buyurtmalar saqlanadi. Keyingi kirishda hammasi joyida bo'ladi.": "После регистрации сохранятся корзина, избранное, промокоды и все заказы. При следующем входе всё будет на месте.",
+  "Ro'yxatdan o'tish": "Регистрация",
+  "Chiqish": "Выйти",
+  "Buyurtmalar tarixi": "История заказов",
+  "Promokodlar": "Промокоды",
+  "Karyera SmartMarket'da": "Карьера в SmartMarket",
+  "Bizning jamoamizga": "Присоединяйтесь",
+  "qo'shiling": "к нашей команде",
+  "Rasmiy shartnoma": "Официальный договор",
+  "O'qish va o'sish byudjeti": "Бюджет на обучение",
+  "Zamonaviy ofis": "Современный офис",
+  "Bo'limlar bo'yicha": "По отделам",
+  "Barcha vakansiyalar": "Все вакансии",
+  "IT va dasturlash": "IT и разработка",
+  "Marketing va SMM": "Маркетинг и SMM",
+  "Logistika va ombor": "Логистика и склад",
+  "Mijozlarni qo'llab-quvvatlash": "Поддержка клиентов",
+  "Savollaringiz bormi?": "Есть вопросы?",
+  "Ariza topshirish": "Откликнуться",
+  "Katta chegirmalar": "Большие скидки",
+  "Hafta": "Неделя",
+  "aksiyalari": "акций",
+  "Aksiya tugashiga qoldi": "До конца акции",
+  "daqiqa": "мин",
+  "soniya": "сек",
+  "Aksiyani ko'rish": "Смотреть акцию",
+  "SmartMarket bilan": "Начните",
+  "hamkorlik": "сотрудничество",
+  "boshlang!": "со SmartMarket!",
+  "1 Million+ xaridorlar": "1 миллион+ покупателей",
+  "Tezkor logistika": "Быстрая логистика",
+  "Shaffof daromad": "Прозрачный доход",
+  "Nima uchun sotuvchilar bizni tanlaydi?": "Почему продавцы выбирают нас?",
+  "Tez-tez beriladigan savol": "Частые вопросы",
+  "Sotuvchi sifatida ro'yxatdan o'tish": "Стать продавцом",
+  "Kompaniya yoki brend nomi": "Компания или бренд",
+  "Mas'ul shaxs ismi": "Имя ответственного",
+  "Telefon raqami": "Номер телефона",
+  "Mahsulot toifasi": "Категория товара",
+  "Elektronika va texnika": "Электроника и техника",
+  "Kiyim-kechak va poyabzal": "Одежда и обувь",
+  "Uy va maishiy buyumlar": "Дом и бытовая техника",
+  "Boshqa kategoriya": "Другая категория",
+  "Arizani yuborish": "Отправить заявку",
+  "B2B xaridlar": "B2B закупки",
+  "Korporativ mijozlar uchun": "Для корпоративных клиентов",
+  "ulgurji xaridlar": "оптовые закупки",
+  "Bizning afzalliklarimiz": "Наши преимущества",
+  "Tijorat taklifi olish": "Получить предложение",
+  "Bo'limlar": "Разделы",
+  "Ma'lumotlar": "Информация",
+  "Biz haqimizda": "О нас",
+  "Biznes uchun (B2B)": "Для бизнеса (B2B)",
+  "Aloqa": "Контакты",
+  "Har kuni 09:00 — 21:00": "Ежедневно 09:00 — 21:00",
+  "Maxfiylik siyosati": "Политика конфиденциальности",
+  "Foydalanish shartlari": "Условия использования",
+  "SmartMarket'ga xush kelibsiz": "Добро пожаловать в SmartMarket",
+  "Savat, sevimlilar va buyurtmalar hisobingizda saqlanadi.": "Корзина, избранное и заказы сохранятся в аккаунте.",
+  "Telefon yoki email": "Телефон или email",
+  "Parol": "Пароль",
+  "Tizimga kirish": "Войти",
+  "Ism va familiya": "Имя и фамилия",
+  "Telefon raqam yoki email": "Телефон или email",
+  "Parol yaratish": "Создать пароль",
+  "Sevimli mahsulotlar": "Избранное",
+  "Xarid savati": "Корзина",
+  "Savat bo'sh": "Корзина пуста",
+  "Xaridni boshlash uchun katalogga qayting.": "Вернитесь в каталог, чтобы начать покупки.",
+  "Hisob kerak": "Нужен аккаунт",
+  "Promokod": "Промокод",
+  "Qo'llash": "Применить",
+  "Mahsulotlar": "Товары",
+  "Chegirma": "Скидка",
+  "Jami to'lov:": "Итого:",
+  "Kirish va buyurtma berish": "Войти и оформить заказ",
+  "Vakansiyaga ariza yuborish": "Отклик на вакансию",
+  "Kategoriya": "Категория",
+  "Mahsulot": "Товар",
+  "Narx": "Цена",
+  "Hoziroq xarid": "Купить сейчас",
+  "AI yordamchi": "AI помощник",
+  "Onlayn · o'zbekcha": "Онлайн · русский"
+};
+
+const RU_ATTR = {
+  "Mahsulot yoki brend qidirish...": "Поиск товара или бренда...",
+  "Qidirish": "Поиск",
+  "Sevimlilar": "Избранное",
+  "Savat": "Корзина",
+  "Yorug' mavzuga o'tish": "Светлая тема",
+  "Mavzuni almashtirish": "Сменить тему",
+  "Har kategoriyadan tanlangan mahsulotlar": "Избранные товары из каждой категории",
+  "Oldingi mahsulot": "Предыдущий товар",
+  "Keyingi mahsulot": "Следующий товар",
+  "Ismingiz": "Ваше имя",
+  "Savolingizni yozing…": "Напишите вопрос…",
+  "Ali Valiyev": "Али Валиев",
+  "Ism Familiya": "Имя Фамилия"
+};
+
+function smNormalizeText(value) {
+  return String(value || "").replace(/\s+/g, " ").trim();
+}
+
+const smTextOrigin = new WeakMap();
+
+function smTranslateTextNode(node) {
+  if (!node || node.nodeType !== 3) return;
+  const parent = node.parentElement;
+  if (parent && parent.closest("script,style,textarea")) return;
+
+  const value = node.nodeValue;
+  const key = smNormalizeText(value);
+  if (!key) return;
+
+  const saved = smTextOrigin.get(node);
+  if (activeLanguage === "ru") {
+    if (!RU_TEXT[key]) return; // dinamik matnlar (narx, sanoq) o'z holida qoladi
+    const lead = (value.match(/^\s*/) || [""])[0];
+    const trail = (value.match(/\s*$/) || [""])[0];
+    const next = lead + RU_TEXT[key] + trail;
+    smTextOrigin.set(node, { uz: value, ru: next });
+    if (value !== next) node.nodeValue = next;
+    return;
+  }
+
+  if (saved && value === saved.ru && value !== saved.uz) {
+    node.nodeValue = saved.uz;
+    smTextOrigin.delete(node);
+  }
+}
+
+function smTranslateAttributes(root) {
+  const scope = root && root.querySelectorAll ? root : document;
+  scope.querySelectorAll("[placeholder],[aria-label],[title]").forEach((el) => {
+    ["placeholder", "aria-label", "title"].forEach((attr) => {
+      if (!el.hasAttribute(attr)) return;
+      const storeKey = `smUz${attr.replace(/-/g, "")}`;
+      if (el.dataset[storeKey] === undefined) {
+        el.dataset[storeKey] = el.getAttribute(attr);
+      }
+      const base = el.dataset[storeKey];
+      const ru = RU_ATTR[smNormalizeText(base)];
+      el.setAttribute(attr, activeLanguage === "ru" && ru ? ru : base);
+    });
+  });
+}
+
+function smApplyLanguage(root) {
+  const scope = root && root.nodeType === 1 ? root : document.body;
+  if (!scope) return;
+  const walker = document.createTreeWalker(scope, NodeFilter.SHOW_TEXT);
+  let node;
+  const batch = [];
+  while ((node = walker.nextNode())) batch.push(node);
+  batch.forEach(smTranslateTextNode);
+  smTranslateAttributes(scope.nodeType === 1 && scope !== document.body ? scope.parentElement || document : document);
+
+  const select = document.getElementById("langSelect");
+  if (select) select.value = activeLanguage;
+  document.documentElement.setAttribute("lang", activeLanguage === "ru" ? "ru" : "uz");
+}
+
+function setLanguage(lang) {
+  activeLanguage = lang === "ru" ? "ru" : "uz";
+  try {
+    localStorage.setItem(LANG_KEY, activeLanguage);
+  } catch (e) {}
+  smApplyLanguage(document.body);
+}
+
+function initLanguage() {
+  let saved = "uz";
+  try {
+    saved = localStorage.getItem(LANG_KEY) || "uz";
+  } catch (e) {}
+  activeLanguage = saved === "ru" ? "ru" : "uz";
+  smApplyLanguage(document.body);
+
+  if (typeof MutationObserver === "function" && document.body) {
+    let queued = false;
+    const observer = new MutationObserver(() => {
+      if (queued) return;
+      queued = true;
+      window.setTimeout(() => {
+        queued = false;
+        smApplyLanguage(document.body);
+      }, 120);
+    });
+    observer.observe(document.body, { childList: true, subtree: true, characterData: true });
+  }
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", initLanguage);
+} else {
+  initLanguage();
 }

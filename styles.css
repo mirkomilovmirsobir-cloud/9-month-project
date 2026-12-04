@@ -296,6 +296,15 @@
         background: rgba(255, 255, 255, 0.06);
         border-color: rgba(255, 255, 255, 0.1);
       }
+      .nav-sec-btn.is-active {
+        color: #fff;
+        background: linear-gradient(120deg, #7c3aed, #a21caf);
+        border-color: rgba(255, 255, 255, 0.16);
+        box-shadow: 0 12px 30px -14px rgba(168, 85, 247, 0.95);
+      }
+      .nav-sec-btn.is-active i {
+        color: #fff;
+      }
 
       /* form fields */
       .field {
@@ -1033,7 +1042,14 @@
         background: rgba(15, 23, 42, 0.05);
         border-color: rgba(15, 23, 42, 0.08);
       }
-      html.light .nav-cat-btn.is-active {
+      html.light .nav-cat-btn.is-active,
+      html.light .nav-sec-btn.is-active {
+        color: #fff;
+        background: linear-gradient(120deg, #7c3aed, #a21caf);
+        border-color: transparent;
+        box-shadow: 0 12px 30px -16px rgba(124, 58, 237, 0.8);
+      }
+      html.light .nav-sec-btn.is-active i {
         color: #fff;
       }
       html.light .nav-sec-btn {
@@ -1089,6 +1105,24 @@
       }
       html.light .carousel-info h2 {
         color: #0b1020;
+      }
+      html.light .carousel-info p {
+        color: #475569;
+      }
+      html.light .hero-kicker {
+        color: #6d28d9;
+      }
+      html.light .hero-kicker span {
+        background: #7c3aed;
+        box-shadow: none;
+      }
+      html.light .carousel-cat {
+        color: #7c3aed;
+      }
+      html.light .carousel-specs span {
+        color: #475569;
+        background: #ffffff;
+        border-color: rgba(15, 23, 42, 0.12);
       }
 
       /* theme switch micro-transition */

@@ -279,10 +279,12 @@
             </button>
             <span class="text-white/10">|</span>
             <select
+              id="langSelect"
+              onchange="setLanguage(this.value)"
               class="cursor-pointer border-none bg-transparent text-[11px] text-slate-300 outline-none"
             >
-              <option class="bg-ink-900">O'zbekcha</option>
-              <option class="bg-ink-900">Русский</option>
+              <option class="bg-ink-900" value="uz">O'zbekcha</option>
+              <option class="bg-ink-900" value="ru">Русский</option>
             </select>
           </div>
         </div>
@@ -444,21 +446,21 @@
             </div>
             <span class="h-5 w-px shrink-0 bg-white/10"></span>
             <div class="flex items-center gap-1">
-              <button onclick="switchSection('vacancies')" class="nav-sec-btn">
+              <button onclick="switchSection('vacancies')" class="nav-sec-btn" data-sec="vacancies">
                 <i class="fa-solid fa-briefcase text-[10px] text-emerald-400"></i>
                 Vakansiyalar
               </button>
-              <button onclick="switchSection('promotions')" class="nav-sec-btn">
+              <button onclick="switchSection('promotions')" class="nav-sec-btn" data-sec="promotions">
                 <i class="fa-solid fa-fire text-[10px] text-amber-400"></i> Aksiyalar
               </button>
-              <button onclick="switchSection('about')" class="nav-sec-btn">
+              <button onclick="switchSection('about')" class="nav-sec-btn" data-sec="about">
                 <i class="fa-solid fa-handshake text-[10px] text-sky-400"></i> Hamkorlik
               </button>
-              <button onclick="switchSection('b2b')" class="nav-sec-btn">
+              <button onclick="switchSection('b2b')" class="nav-sec-btn" data-sec="b2b">
                 <i class="fa-solid fa-building-columns text-[10px] text-purple-400"></i>
                 Biznes uchun
               </button>
-              <button onclick="switchSection('profile')" class="nav-sec-btn">
+              <button onclick="switchSection('profile')" class="nav-sec-btn" data-sec="profile">
                 <i class="fa-solid fa-receipt text-[10px] text-brand-300"></i>
                 Buyurtmalarim
               </button>

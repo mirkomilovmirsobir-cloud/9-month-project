@@ -665,7 +665,7 @@ function renderProducts() {
 function renderProductsGrid(items) {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
-  document.getElementById("productCountText").innerText = `Topildi: ${items.length} ta mahsulot`;
+  document.getElementById("productCountText").innerText = smCountLabel(items.length);
 
   if (items.length === 0) {
     grid.innerHTML = `
@@ -694,7 +694,7 @@ function renderProductsGrid(items) {
 
             <div class="absolute left-2.5 top-2.5 z-10 flex flex-col gap-1.5">
               ${product.isNew ? '<span class="rounded-full bg-lime-300 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-ink-950">Yangi</span>' : ""}
-              ${discount > 0 ? `<span class="rounded-full border border-white/15 bg-ink-950/70 px-2 py-0.5 text-[9px] font-bold text-rose-300 backdrop-blur">-${discount}%</span>` : ""}
+              ${discount > 0 ? `<span class="card-discount">−${discount}%</span>` : ""}
             </div>
 
             <button onclick="toggleWishlist(${product.id})" aria-label="Sevimlilarga qo'shish"
@@ -2651,8 +2651,10 @@ function updateCartTotalsUI(totals) {
   if (discountValue) discountValue.textContent = `−${money(totals.discount)}`;
   if (discountLabel)
     discountLabel.textContent = appliedPromo
-      ? `Chegirma (${appliedPromo.code} · −${appliedPromo.percent}%)`
-      : "Chegirma";
+      ? `${smIsRu() ? "Скидка" : "Chegirma"} (${appliedPromo.code} · −${appliedPromo.percent}%)`
+      : smIsRu()
+        ? "Скидка"
+        : "Chegirma";
   if (totalEl) totalEl.textContent = money(totals.total);
 
   if (promoMessage) {
@@ -2786,7 +2788,7 @@ function renderProductsGrid(items) {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
   const countEl = document.getElementById("productCountText");
-  if (countEl) countEl.innerText = `Topildi: ${items.length} ta mahsulot`;
+  if (countEl) countEl.innerText = smCountLabel(items.length);
 
   if (items.length === 0) {
     grid.innerHTML = `
@@ -2818,7 +2820,7 @@ function renderProductsGrid(items) {
 
             <div class="absolute left-2.5 top-2.5 z-10 flex flex-col gap-1.5">
               ${product.isNew ? '<span class="rounded-full bg-lime-300 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wide text-ink-950">Yangi</span>' : ""}
-              ${discount > 0 ? `<span class="rounded-full border border-white/15 bg-ink-950/70 px-2 py-0.5 text-[9px] font-bold text-rose-300 backdrop-blur">-${discount}%</span>` : ""}
+              ${discount > 0 ? `<span class="card-discount">−${discount}%</span>` : ""}
             </div>
 
             <button onclick="toggleWishlist(${product.id}, event)" aria-label="Sevimlilarga qo'shish"
@@ -5745,6 +5747,29 @@ if (document.readyState === "loading") {
 const LANG_KEY = "smartmarket-language";
 let activeLanguage = "uz";
 
+function smIsRu() {
+  try {
+    return activeLanguage === "ru";
+  } catch (e) {
+    return false;
+  }
+}
+
+function smRuPlural(n, one, few, many) {
+  const mod10 = n % 10;
+  const mod100 = n % 100;
+  if (mod10 === 1 && mod100 !== 11) return one;
+  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return few;
+  return many;
+}
+
+function smCountLabel(count) {
+  if (smIsRu()) {
+    return `Найдено: ${count} ${smRuPlural(count, "товар", "товара", "товаров")}`;
+  }
+  return `Topildi: ${count} ta mahsulot`;
+}
+
 const RU_TEXT = {
   "O'zbekiston bo'ylab bepul yetkazib berish": "Бесплатная доставка по Узбекистану",
   "Aksiya -50%": "Акция -50%",
@@ -5873,7 +5898,9 @@ const RU_TEXT = {
   "Narx": "Цена",
   "Hoziroq xarid": "Купить сейчас",
   "AI yordamchi": "AI помощник",
-  "Onlayn · o'zbekcha": "Онлайн · русский"
+  "Onlayn · o'zbekcha": "Онлайн · русский",
+  "O'zbekistondagi eng qulay va ishonchli internet do'kon platformasi. Original mahsulotlar, tezkor yetkazish.": "Самая удобная и надёжная интернет-площадка в Узбекистане. Оригинальные товары, быстрая доставка.",
+  "© 2026 SmartMarket Uz. Barcha huquqlar himoyalangan.": "© 2026 SmartMarket Uz. Все права защищены."
 };
 
 const RU_ATTR = {
@@ -5961,6 +5988,15 @@ function setLanguage(lang) {
     localStorage.setItem(LANG_KEY, activeLanguage);
   } catch (e) {}
   smApplyLanguage(document.body);
+  smRefreshCountLabel();
+}
+
+function smRefreshCountLabel() {
+  const countEl = document.getElementById("productCountText");
+  if (!countEl) return;
+  const match = String(countEl.textContent || "").match(/\d+/);
+  if (!match) return;
+  countEl.innerText = smCountLabel(Number(match[0]));
 }
 
 function initLanguage() {

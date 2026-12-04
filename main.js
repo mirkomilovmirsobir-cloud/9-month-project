@@ -617,6 +617,7 @@ function filterAndSortProducts() {
   const sortVal = document.getElementById("sortSelect")?.value || "popular";
 
   const activeCategory = currentCategory !== "all" ? currentCategory : catSelectVal;
+  syncHeroVisibility(activeCategory);
 
   let filtered = productsData.filter((p) => {
     const matchesCategory = activeCategory === "all" || p.category === activeCategory;
@@ -632,6 +633,16 @@ function filterAndSortProducts() {
   else filtered = [...filtered].sort((a, b) => b.reviews - a.reviews);
 
   renderProductsGrid(filtered);
+}
+
+/* Hero (katta carousel) faqat "Barchasi" sahifasida ko'rinadi */
+function syncHeroVisibility(category) {
+  const hero = document.getElementById("heroScene");
+  if (!hero) return;
+  const cat = category || currentCategory || "all";
+  const isAll = cat === "all";
+  hero.classList.toggle("hero-hidden", !isAll);
+  hero.setAttribute("aria-hidden", isAll ? "false" : "true");
 }
 
 function switchCategory(category) {
@@ -2225,8 +2236,24 @@ function formatDate(iso) {
   if (!iso) return "—";
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "—";
-  return `${date.getDate()}-${UZ_MONTHS[date.getMonth()]}, ${date.getFullYear()}`;
+  const months = smIsRu() ? RU_MONTHS : UZ_MONTHS;
+  return `${date.getDate()}-${months[date.getMonth()]}, ${date.getFullYear()}`;
 }
+
+const RU_MONTHS = [
+  "января",
+  "февраля",
+  "марта",
+  "апреля",
+  "мая",
+  "июня",
+  "июля",
+  "августа",
+  "сентября",
+  "октября",
+  "ноября",
+  "декабря",
+];
 
 /* ---------------- SESSION ---------------- */
 function restoreSession() {
@@ -2298,8 +2325,8 @@ function completeAuth(user) {
 
 function handleAuthButton() {
   if (currentUser) {
-    renderProfile();
-    switchSection("profile");
+    renderAccount();
+    switchSection("account");
     showToast(`Xush kelibsiz, ${currentUser.name.split(" ")[0]}!`, "info");
     return;
   }
@@ -2337,7 +2364,7 @@ function updateHeaderUser() {
   const btn = document.getElementById("authHeaderBtn");
   if (btnText) btnText.innerText = currentUser ? currentUser.name.split(" ")[0] : "Kirish";
   if (btn) {
-    btn.title = currentUser ? `${currentUser.name} — buyurtmalarim` : "Kirish yoki ro'yxatdan o'tish";
+    btn.title = currentUser ? `${currentUser.name} — profil` : "Kirish yoki ro'yxatdan o'tish";
     btn.classList.toggle("is-authed", Boolean(currentUser));
   }
 }
@@ -3216,9 +3243,84 @@ function renderProfile() {
   `;
 }
 
+/* ---------------- ACCOUNT (PROFIL) ---------------- */
+function renderAccount() {
+  const body = document.getElementById("accountBody");
+  if (!body) return;
+
+  if (!currentUser) {
+    body.innerHTML = `
+      <div class="profile-guest">
+        <div class="profile-guest-icon"><i class="fa-regular fa-user"></i></div>
+        <h3>Hali hisobingizga kirmadingiz</h3>
+        <p>Ro'yxatdan o'tsangiz savat, sevimli mahsulotlar, promokodlar va barcha buyurtmalar saqlanadi.</p>
+        <div class="profile-guest-actions">
+          <button type="button" onclick="openAuthModal()" class="profile-primary">
+            <i class="fa-solid fa-right-to-bracket"></i> Kirish
+          </button>
+          <button type="button" onclick="openAuthModal(); switchAuthTab('register')" class="profile-ghost">
+            Ro'yxatdan o'tish
+          </button>
+        </div>
+      </div>
+    `;
+    return;
+  }
+
+  const user = currentUser;
+  const orders = user.orders || [];
+  const wishlistCount = Array.isArray(user.wishlist) ? user.wishlist.length : 0;
+  const cartCount = Array.isArray(user.cart) ? user.cart.reduce((sum, item) => sum + (item.quantity || 1), 0) : 0;
+  const totalSpent = orders.reduce((sum, order) => sum + Number(order.total || 0), 0);
+  const initials = String(user.name || "S")
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word[0])
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+  const memberSince = user.createdAt ? formatDate(user.createdAt) : "—";
+
+  body.innerHTML = `
+    <div class="account-card">
+      <div class="account-avatar">${escapeHtml(initials)}</div>
+      <div class="account-id">
+        <h3>${escapeHtml(user.name)}</h3>
+        <p>${escapeHtml(user.phone || user.login)}</p>
+      </div>
+      <button type="button" onclick="logoutUser()" class="profile-logout">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> Chiqish
+      </button>
+    </div>
+
+    <div class="account-grid">
+      <div class="account-stat"><span>Buyurtmalar</span><strong>${orders.length}</strong></div>
+      <div class="account-stat"><span>Sevimlilar</span><strong>${wishlistCount}</strong></div>
+      <div class="account-stat"><span>Savatda</span><strong>${cartCount}</strong></div>
+      <div class="account-stat"><span>Jami xarid</span><strong>${money(totalSpent)}</strong></div>
+    </div>
+
+    <div class="profile-block">
+      <div class="profile-block-head">
+        <h3>Hisob ma'lumotlari</h3>
+      </div>
+      <div class="account-rows">
+        <div class="account-row"><span>Ism</span><strong>${escapeHtml(user.name)}</strong></div>
+        <div class="account-row"><span>Telefon / email</span><strong>${escapeHtml(user.phone || user.login)}</strong></div>
+        <div class="account-row"><span>Ro'yxatdan o'tgan</span><strong>${memberSince}</strong></div>
+      </div>
+      <div class="profile-guest-actions account-actions">
+        <button type="button" onclick="switchSection('profile')" class="profile-primary">
+          <i class="fa-solid fa-receipt"></i> Buyurtmalarim
+        </button>
+      </div>
+    </div>
+  `;
+}
+
 /* ---------------- SECTION SWITCHER ---------------- */
 function switchSection(sectionName) {
-  const sections = ["products", "vacancies", "promotions", "about", "b2b", "profile"];
+  const sections = ["products", "vacancies", "promotions", "about", "b2b", "profile", "account"];
   sections.forEach((sec) => {
     const el = document.getElementById(`section-${sec}`);
     if (el) el.classList.add("hidden");
@@ -3233,6 +3335,7 @@ function switchSection(sectionName) {
   }
 
   if (sectionName === "profile") renderProfile();
+  if (sectionName === "account") renderAccount();
 
   syncNavActive(sectionName);
 
@@ -3335,6 +3438,27 @@ function ensureCartPromoUI() {
       applyPromoCode();
     });
   }
+}
+
+function ensureAccountSection() {
+  if (document.getElementById("section-account")) return;
+  const main = document.querySelector("main");
+  if (!main) return;
+
+  const section = document.createElement("section");
+  section.id = "section-account";
+  section.className = "hidden space-y-6 py-6 md:py-10";
+  section.innerHTML = `
+    <div class="profile-head">
+      <p>mening hisobim</p>
+      <h2>Profil</h2>
+      <p>Hisob ma'lumotlari va saqlangan ma'lumotlar shu yerda.</p>
+    </div>
+    <div id="accountBody" class="space-y-3"></div>`;
+
+  const profile = document.getElementById("section-profile");
+  if (profile) profile.insertAdjacentElement("afterend", section);
+  else main.appendChild(section);
 }
 
 function ensureProfileSection() {
@@ -3442,6 +3566,7 @@ function ensureMarkup() {
   ensureGuestNotice();
   ensureCheckoutButton();
   ensureProfileSection();
+  ensureAccountSection();
   ensureDetailModal();
   ensureHeroCategoriesSlot();
   ensureNavLinks();
@@ -3472,6 +3597,7 @@ function init() {
 
   renderHeroCategories();
   renderProfile();
+  renderAccount();
   updateHeaderUser();
   updateCartBadge();
   updateWishlistBadge();
@@ -5897,6 +6023,17 @@ const RU_TEXT = {
   "Mahsulot": "Товар",
   "Narx": "Цена",
   "Hoziroq xarid": "Купить сейчас",
+  "Sevimlilar": "Избранное",
+  "mening hisobim": "мой аккаунт",
+  "Profil": "Профиль",
+  "Hisob ma'lumotlari va saqlangan ma'lumotlar shu yerda.": "Данные аккаунта и сохранённая информация.",
+  "Hisob ma'lumotlari": "Данные аккаунта",
+  "Ism": "Имя",
+  "Telefon / email": "Телефон / email",
+  "Ro'yxatdan o'tgan": "Дата регистрации",
+  "Buyurtmalar": "Заказы",
+  "Savatda": "В корзине",
+  "Jami xarid": "Всего покупок",
   "AI yordamchi": "AI помощник",
   "Onlayn · o'zbekcha": "Онлайн · русский",
   "O'zbekistondagi eng qulay va ishonchli internet do'kon platformasi. Original mahsulotlar, tezkor yetkazish.": "Самая удобная и надёжная интернет-площадка в Узбекистане. Оригинальные товары, быстрая доставка.",

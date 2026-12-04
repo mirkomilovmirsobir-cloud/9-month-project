@@ -1887,3 +1887,124 @@ html.light .card-discount {
   color: #e11d48;
   box-shadow: 0 8px 16px -12px rgba(15, 23, 42, 0.45);
 }
+
+/* ---------- hero hidden on category pages (only "Barchasi" shows it) ---------- */
+.hero-scene.hero-hidden {
+  display: none !important;
+}
+
+/* ---------- account (profil) page ---------- */
+.account-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 18px 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.03);
+}
+.account-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+  letter-spacing: 0.02em;
+  background: linear-gradient(135deg, #a855f7, #c026d3);
+}
+.account-id {
+  flex: 1;
+  min-width: 170px;
+}
+.account-id h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.account-id p {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: #94a3b8;
+}
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (min-width: 768px) {
+  .account-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.account-stat {
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+}
+.account-stat span {
+  display: block;
+  font-size: 11px;
+  color: #94a3b8;
+}
+.account-stat strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: #ffffff;
+}
+.account-rows {
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+}
+.account-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.03);
+  font-size: 13px;
+}
+.account-row span {
+  color: #94a3b8;
+}
+.account-row strong {
+  color: #ffffff;
+  font-weight: 600;
+  text-align: right;
+  word-break: break-word;
+}
+.account-actions {
+  margin-top: 14px;
+  justify-content: flex-start;
+}
+html.light .account-card {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+  box-shadow: 0 24px 50px -42px rgba(15, 23, 42, 0.55);
+}
+html.light .account-id h3 {
+  color: #0b1020;
+}
+html.light .account-stat {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+html.light .account-stat strong {
+  color: #0b1020;
+}
+html.light .account-row {
+  background: rgba(15, 23, 42, 0.04);
+}
+html.light .account-row strong {
+  color: #0b1020;
+}

@@ -3817,6 +3817,11 @@ function injectShopStyles() {
         font-weight: 700;
         color: #ffffff;
       }
+      /* Kirgandan keyin "Hisob kerak" bloki butunlay yo'qoladi:
+         .guest-note display:flex .hidden display:none dan ustun turardi. */
+      .guest-note.hidden {
+        display: none !important;
+      }
 
       /* ---------- cart promo ---------- */
       .promo-box {

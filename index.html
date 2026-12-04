@@ -614,7 +614,7 @@
         </div>
 
         <!-- stats -->
-        <div class="hero-stats reveal">
+        <div class="hero-stats reveal home-only" id="homeStats">
           <div class="grid grid-cols-2 gap-5 sm:grid-cols-4">
             <div>
               <p class="font-display text-2xl font-extrabold text-white">
@@ -647,7 +647,7 @@
         </div>
 
         <!-- marquee -->
-        <div class="marquee relative overflow-hidden border-y border-white/5 py-4">
+        <div class="marquee home-only relative overflow-hidden border-y border-white/5 py-4" id="homeMarquee">
           <div class="marquee-track text-[11px] font-semibold uppercase tracking-[0.2em] text-slate-500">
             <span class="flex items-center gap-2.5"
               ><i class="fa-solid fa-truck-fast text-brand-400"></i> Bepul
@@ -703,7 +703,7 @@
         </div>
 
         <!-- category tiles -->
-        <div class="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+        <div class="home-only grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4" id="homeCategoryTiles">
           <button
             onclick="switchCategory('elektronika')"
             class="on-dark group relative h-36 overflow-hidden rounded-3xl border border-white/10 text-left transition hover:border-white/25 sm:h-44"

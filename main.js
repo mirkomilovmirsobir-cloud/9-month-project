@@ -635,14 +635,20 @@ function filterAndSortProducts() {
   renderProductsGrid(filtered);
 }
 
-/* Hero (katta carousel) faqat "Barchasi" sahifasida ko'rinadi */
+/* Hero (katta carousel), statistika, marquee va kategoriya kartochkalari
+   faqat "Barchasi" sahifasida ko'rinadi */
 function syncHeroVisibility(category) {
-  const hero = document.getElementById("heroScene");
-  if (!hero) return;
   const cat = category || currentCategory || "all";
   const isAll = cat === "all";
-  hero.classList.toggle("hero-hidden", !isAll);
-  hero.setAttribute("aria-hidden", isAll ? "false" : "true");
+  const hero = document.getElementById("heroScene");
+  if (hero) {
+    hero.classList.toggle("hero-hidden", !isAll);
+    hero.setAttribute("aria-hidden", isAll ? "false" : "true");
+  }
+  document.querySelectorAll(".home-only").forEach((el) => {
+    el.classList.toggle("home-hidden", !isAll);
+    el.setAttribute("aria-hidden", isAll ? "false" : "true");
+  });
 }
 
 function switchCategory(category) {

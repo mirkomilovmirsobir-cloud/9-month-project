@@ -1893,6 +1893,11 @@ html.light .card-discount {
   display: none !important;
 }
 
+/* statistika, marquee va kategoriya kartochkalari ham faqat "Barchasi"da */
+.home-only.home-hidden {
+  display: none !important;
+}
+
 /* ---------- account (profil) page ---------- */
 .account-card {
   display: flex;
